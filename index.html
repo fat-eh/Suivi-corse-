@@ -2,409 +2,78 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f172a" />
-  <title>course suivi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="course suivi" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>course suivi — Alto &amp; inDrive</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-2: #273549;
+      --bg: #070d19;
+      --card: #10192d;
+      --card-2: #16223d;
+      --border: rgba(148, 163, 184, 0.16);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #22c55e;
-      --accent-2: #38bdf8;
-      --danger: #ef4444;
-      --border: #334155;
+      --accent: #38bdf8;
+      --ok: #16a34a;
+      --ok-bg: rgba(22, 163, 74, 0.14);
+      --bad: #dc2626;
+      --bad-bg: rgba(220, 38, 38, 0.14);
     }
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, sans-serif;
+
+    body.light-mode {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-2: #e2e8f0;
+      --border: rgba(15, 23, 42, 0.14);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --ok-bg: rgba(22, 163, 74, 0.12);
+      --bad-bg: rgba(220, 38, 38, 0.12);
     }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
     body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: 16px;
-      padding-bottom: 64px;
+      padding: 12px 12px 86px 12px;
       line-height: 1.5;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
-    header {
+
+    .topbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .topbar-main {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-    h1 {
-      font-size: 1.3rem;
-      color: var(--accent-2);
-    }
-    .badge {
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      margin-bottom: 16px;
-    }
-    .stat-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
-    .stat-label {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-    .stat-val {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-top: 4px;
-    }
-    .pos {
-      color: var(--accent);
-    }
-    .neg {
-      color: var(--danger);
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 16px;
-    }
-    .card h2 {
-      font-size: 1rem;
-      margin-bottom: 10px;
-      color: var(--accent-2);
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .field {
-      margin-bottom: 10px;
-    }
-    label {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    input,
-    select {
-      width: 100%;
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 0.95rem;
-    }
-    .btn {
-      width: 100%;
-      padding: 11px;
-      border: none;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #052e16;
-    }
-    .btn-secondary {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      margin-top: 8px;
-    }
-    .btn-danger {
-      background: transparent;
-      color: var(--danger);
-      border: 1px solid var(--danger);
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      width: auto;
-    }
-    .filters {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
       flex-wrap: wrap;
     }
-    .filter-btn {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-    .filter-btn.active {
-      background: var(--accent-2);
-      color: #082f49;
-      border-color: var(--accent-2);
-      font-weight: 700;
-    }
-    .item {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .item-title {
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-    .item-meta {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    .item-right {
-      text-align: left;
-    }
-    .amount {
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-    .empty {
-      text-align: center;
-      color: var(--muted);
-      padding: 18px;
-      font-size: 0.88rem;
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <h1>course suivi</h1>
-    <span class="badge">تتبع الرحلات والمصاريف</span>
-  </header>
 
-  <section class="stats">
-    <div class="stat-box">
-      <div class="stat-label">صافي ربح الرحلات المدفوعة</div>
-      <div class="stat-val pos" id="netProfit">0.00 دج</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-label">إجمالي المداخيل الخام</div>
-      <div class="stat-val" id="grossIncome">0.00 دج</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-label">مصاريف العمل (عمولة + بنزين + صيانة)</div>
-      <div class="stat-val neg" id="workCosts">0.00 دج</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-label">تنقلات وبنزين شخصي (معزول)</div>
-      <div class="stat-val" id="personalCosts">0.00 دج</div>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>إضافة رحلة أو عملية</h2>
-    <form id="entryForm">
-      <div class="grid-2">
-        <div class="field">
-          <label for="type">النوع</label>
-          <select id="type">
-            <option value="paid_ride">رحلة مدفوعة</option>
-            <option value="personal_trip">تنقل / بنزين شخصي</option>
-            <option value="maintenance">صيانة مركبة</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="date">التاريخ</label>
-          <input type="date" id="date" required />
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="field">
-          <label for="fare">المدخول / المبلغ (دج)</label>
-          <input type="number" step="0.01" id="fare" placeholder="0.00" />
-        </div>
-        <div class="field">
-          <label for="commission">عمولة المنصة (دج)</label>
-          <input type="number" step="0.01" id="commission" placeholder="0.00" />
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="field">
-          <label for="fuel">البنزين (دج)</label>
-          <input type="number" step="0.01" id="fuel" placeholder="0.00" />
-        </div>
-        <div class="field">
-          <label for="note">ملاحظة / مسار</label>
-          <input type="text" id="note" placeholder="مثال: رحلة مساء" />
-        </div>
-      </div>
-
-      <button type="submit" class="btn btn-primary">حفظ العملية</button>
-    </form>
-  </section>
-
-  <section class="card">
-    <h2>السجل</h2>
-    <div class="filters">
-      <button class="filter-btn active" data-filter="all">الكل</button>
-      <button class="filter-btn" data-filter="paid_ride">رحلات مدفوعة</button>
-      <button class="filter-btn" data-filter="personal_trip">شخصي</button>
-      <button class="filter-btn" data-filter="maintenance">صيانة</button>
-    </div>
-    <div id="list"></div>
-    <button type="button" id="clearAll" class="btn btn-secondary">مسح كل السجلات</button>
-  </section>
-
-  <script>
-    const STORAGE_KEY = 'course_suivi_records_v1';
-    let records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    let currentFilter = 'all';
-
-    const form = document.getElementById('entryForm');
-    const listEl = document.getElementById('list');
-    const dateInput = document.getElementById('date');
-    dateInput.value = new Date().toISOString().split('T')[0];
-
-    const fmt = (n) =>
-      Number(n || 0).toLocaleString('ar-DZ', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      }) + ' دج';
-
-    function save() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-      render();
+    .app-sub {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: 0.3px;
     }
 
-    function render() {
-      let gross = 0;
-      let commissionTotal = 0;
-      let fuelPaidTotal = 0;
-      let maintenanceTotal = 0;
-      let personalTotal = 0;
-
-      records.forEach((r) => {
-        const fare = Number(r.fare || 0);
-        const comm = Number(r.commission || 0);
-        const fuel = Number(r.fuel || 0);
-
-        if (r.type === 'paid_ride') {
-          gross += fare;
-          commissionTotal += comm;
-          fuelPaidTotal += fuel;
-        } else if (r.type === 'maintenance') {
-          maintenanceTotal += fare + fuel;
-        } else if (r.type === 'personal_trip') {
-          personalTotal += fare + fuel;
-        }
-      });
-
-      const workCosts = commissionTotal + fuelPaidTotal + maintenanceTotal;
-      const netProfit = gross - workCosts;
-
-      document.getElementById('netProfit').textContent = fmt(netProfit);
-      document.getElementById('grossIncome').textContent = fmt(gross);
-      document.getElementById('workCosts').textContent = fmt(workCosts);
-      document.getElementById('personalCosts').textContent = fmt(personalTotal);
-
-      const filtered = records.filter(
-        (r) => currentFilter === 'all' || r.type === currentFilter
-      );
-      if (!filtered.length) {
-        listEl.innerHTML = '<div class="empty">لا توجد عمليات مسجلة بعد.</div>';
-        return;
-      }
-
-      const labels = {
-        paid_ride: 'رحلة مدفوعة',
-        personal_trip: 'شخصي',
-        maintenance: 'صيانة'
-      };
-
-      listEl.innerHTML = filtered
-        .slice()
-        .reverse()
-        .map((r) => {
-          const val =
-            r.type === 'paid_ride'
-              ? Number(r.fare || 0) - Number(r.commission || 0) - Number(r.fuel || 0)
-              : -(Number(r.fare || 0) + Number(r.fuel || 0));
-          return `
-            <div class="item">
-              <div>
-                <div class="item-title">${labels[r.type] || r.type}${r.note ? ' — ' + r.note : ''}</div>
-                <div class="item-meta">${r.date || ''} | بنزين: ${fmt(r.fuel)} | عمولة: ${fmt(r.commission)}</div>
-              </div>
-              <div class="item-right">
-                <div class="amount ${val >= 0 ? 'pos' : 'neg'}">${fmt(val)}</div>
-                <button class="btn-danger" onclick="removeItem('${r.id}')">حذف</button>
-              </div>
-            </div>
-          `;
-        })
-        .join('');
-    }
-
-    window.removeItem = function (id) {
-      records = records.filter((r) => r.id !== id);
-      save();
-    };
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      records.push({
-        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-        type: document.getElementById('type').value,
-        date: dateInput.value,
-        fare: document.getElementById('fare').value,
-        commission: document.getElementById('commission').value,
-        fuel: document.getElementById('fuel').value,
-        note: document.getElementById('note').value.trim()
-      });
-      form.reset();
-      dateInput.value = new Date().toISOString().split('T')[0];
-      save();
-    });
-
-    document.querySelectorAll('.filter-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentFilter = btn.dataset.filter;
-        render();
-      });
-    });
-
-    document.getElementById('clearAll').addEventListener('click', () => {
-      if (confirm('هل تريد مسح جميع السجلات المحفوظة؟')) {
-        records = [];
-        save();
-      }
-    });
-
-    render();
-  </script>
-</body>
-</html>
+    .date-box {
+      font-size: 0.9rem;
+      font-weight: 7
