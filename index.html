@@ -76,4 +76,681 @@
 
     .date-box {
       font-size: 0.9rem;
-      font-weight: 7
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .hijri-box {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .clock-box {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--accent);
+      direction: ltr;
+      background: var(--card-2);
+      padding: 4px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .quick-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 6px;
+      border-radius: 12px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .quick-btn.active-toggle {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .controls-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button.primary { background: #0284c7; border-color: #0284c7; color: #ffffff; }
+    button.success { background: var(--ok); border-color: var(--ok); color: #ffffff; }
+    button.danger { background: var(--bad); border-color: var(--bad); color: #ffffff; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-title { font-size: 1rem; font-weight: 800; margin: 0 0 10px 0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
+
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .decision-card {
+      border-radius: 18px;
+      padding: 16px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      margin-bottom: 12px;
+    }
+
+    .decision-card.go { border-color: var(--ok); background: var(--ok-bg); }
+    .decision-card.stop { border-color: var(--bad); background: var(--bad-bg); }
+    .verdict { font-size: 1.35rem; font-weight: 900; margin: 0 0 6px 0; }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 10px 0 12px 0;
+    }
+
+    .metric {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+
+    .metric span { display: block; font-size: 0.76rem; color: var(--muted); }
+    .metric strong { font-size: 1rem; }
+
+    .period-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .period-tabs button.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #070d19;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .trip-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 6px;
+      gap: 6px;
+      z-index: 20;
+    }
+
+    .bottom-nav button { padding: 9px 6px; font-size: 0.85rem; }
+    .bottom-nav button.active { background: #0284c7; border-color: #0284c7; color: #ffffff; }
+    .status-note { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-main">
+      <div>
+        <div class="app-sub">course suivi · Suzuki Alto</div>
+        <div id="today-date" class="date-box">جاري تحميل التاريخ...</div>
+        <div id="hijri-date" class="hijri-box"></div>
+      </div>
+      <div id="live-clock" class="clock-box">--:--:--</div>
+    </div>
+
+    <div class="quick-actions">
+      <button id="btn-light-toggle" type="button" class="quick-btn" title="تبديل الإضاءة">
+        <span>💡</span>
+        <span id="light-label">إضاءة</span>
+      </button>
+
+      <a class="quick-btn" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" title="خرائط Google">
+        <span>🗺️</span>
+        <span>المابس</span>
+      </a>
+
+      <a class="quick-btn" href="indrive://" title="فتح تطبيق inDrive">
+        <span>🚕</span>
+        <span>inDrive</span>
+      </a>
+
+      <button id="btn-voice" type="button" class="quick-btn active-toggle" title="الصوت التلقائي">
+        <span>🔊</span>
+        <span id="voice-label">الصوت: مفعل</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="controls-row">
+    <button id="btn-install" type="button" style="display:none; width:100%;" class="primary">تثبيت course suivi على الهاتف</button>
+  </div>
+
+  <section id="view-drive" class="view active">
+    <div class="card">
+      <h2 class="card-title">بيانات رحلة inDrive (العتبة: 40 دج/كم)</h2>
+      <div class="grid-2">
+        <div>
+          <label for="fare-input">السعر المقترح (دج)</label>
+          <input id="fare-input" type="number" inputmode="decimal" min="0" step="10" placeholder="مثال: 600" />
+        </div>
+        <div>
+          <label for="pickup-input">المسافة إلى الزبون (كم)</label>
+          <input id="pickup-input" type="number" inputmode="decimal" min="0" step="0.1" placeholder="مثال: 2.0" />
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <label for="dropoff-input">المسافة من الزبون إلى الوجهة (كم)</label>
+        <input id="dropoff-input" type="number" inputmode="decimal" min="0" step="0.1" placeholder="مثال: 10.0" />
+      </div>
+      <div class="status-note">
+        العمولة: 14% · البنزين: 1,500 دج / 550 كم (مرجع 47 دج/لتر) · اهتلاك Alto: 3.50 دج/كم
+      </div>
+    </div>
+
+    <div id="decision-box" class="decision-card">
+      <p id="verdict-title" class="verdict">أدخل السعر والمسافات</p>
+      <div id="verdict-reason" class="status-note">يُحسب السعر على إجمالي المسافة (ذهاب للزبون + توصيل).</div>
+      <div class="metrics">
+        <div class="metric"><span>إجمالي المسافة</span><strong id="m-total-km">0.0 كم</strong></div>
+        <div class="metric"><span>السعر لكل كم</span><strong id="m-rate">0.0 دج/كم</strong></div>
+        <div class="metric"><span>إجمالي الخصومات</span><strong id="m-deductions">0 دج</strong></div>
+        <div class="metric"><span>الصافي التقديري</span><strong id="m-net">0 دج</strong></div>
+      </div>
+      <div class="controls-row" style="margin-bottom:0;">
+        <button id="btn-speak" type="button">نطق النتيجة</button>
+        <button id="btn-log-trip" type="button" class="success" disabled>تسجيل الرحلة</button>
+        <button id="btn-reset-trip" type="button">رحلة جديدة</button>
+      </div>
+      <div id="log-feedback" class="status-note"></div>
+    </div>
+  </section>
+
+  <section id="view-income" class="view">
+    <div class="period-tabs">
+      <button type="button" data-period="daily" class="active">يومية</button>
+      <button type="button" data-period="weekly">أسبوعية</button>
+      <button type="button" data-period="monthly">شهرية</button>
+    </div>
+
+    <div class="card">
+      <h2 id="period-title" class="card-title">ملخص المداخيل اليومية</h2>
+      <div class="metrics">
+        <div class="metric"><span>عدد الرحلات</span><strong id="sum-count">0</strong></div>
+        <div class="metric"><span>مجموع المقترح</span><strong id="sum-gross">0 دج</strong></div>
+        <div class="metric"><span>مجموع الخصومات</span><strong id="sum-ded">0 دج</strong></div>
+        <div class="metric"><span>صافي الأرباح</span><strong id="sum-net">0 دج</strong></div>
+      </div>
+      <div class="controls-row" style="margin-bottom:0;">
+        <button id="btn-export-csv" type="button" class="primary">تصدير CSV</button>
+        <button id="btn-clear-trips" type="button" class="danger">تصفير السجل</button>
+      </div>
+    </div>
+    <div id="trips-list"></div>
+  </section>
+
+  <section id="view-settings" class="view">
+    <div class="card">
+      <h2 class="card-title">المعاملات التشغيلية (Alto &amp; inDrive)</h2>
+      <div class="grid-2">
+        <div>
+          <label for="cfg-threshold">العتبة (دج/كم)</label>
+          <input id="cfg-threshold" type="number" step="1" />
+        </div>
+        <div>
+          <label for="cfg-comm">العمولة (%)</label>
+          <input id="cfg-comm" type="number" step="0.5" />
+        </div>
+        <div>
+          <label for="cfg-wear">الاهتلاك (دج/كم)</label>
+          <input id="cfg-wear" type="number" step="0.1" />
+        </div>
+        <div>
+          <label for="cfg-fuel-cost">تكلفة البنزين (دج)</label>
+          <input id="cfg-fuel-cost" type="number" step="10" />
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <label for="cfg-fuel-km">المسافة المرجعية للبنزين (كم)</label>
+        <input id="cfg-fuel-km" type="number" step="10" />
+      </div>
+      <div class="controls-row" style="margin-top:12px; margin-bottom:0;">
+        <button id="btn-save-cfg" type="button" class="primary">حفظ الإعدادات</button>
+      </div>
+      <div id="cfg-feedback" class="status-note"></div>
+    </div>
+  </section>
+
+  <nav class="bottom-nav">
+    <button type="button" data-tab="view-drive" class="active">القيادة</button>
+    <button type="button" data-tab="view-income">المداخيل</button>
+    <button type="button" data-tab="view-settings">الإعدادات</button>
+  </nav>
+
+  <script>
+    (function () {
+      const manifestData = {
+        name: "course suivi",
+        short_name: "course suivi",
+        start_url: ".",
+        scope: ".",
+        display: "standalone",
+        background_color: "#070d19",
+        theme_color: "#0b1120",
+        icons: [
+          {
+            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%230b1120'/%3E%3Ctext x='96' y='118' font-size='84' text-anchor='middle' fill='%2338bdf8' font-family='Arial,sans-serif'%3ECS%3C/text%3E%3C/svg%3E",
+            sizes: "192x192",
+            type: "image/svg+xml",
+            purpose: "any"
+          }
+        ]
+      };
+
+      try {
+        const blob = new Blob([JSON.stringify(manifestData)], { type: "application/manifest+json" });
+        const manifestUrl = URL.createObjectURL(blob);
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = manifestUrl;
+        document.head.appendChild(link);
+      } catch (_) {}
+
+      const STORAGE_KEY = "course_suivi_alto_indrive_v2";
+      const DEFAULTS = {
+        threshold: 40,
+        commissionPct: 14,
+        wearPerKm: 3.5,
+        fuelCost: 1500,
+        fuelKm: 550,
+        voiceEnabled: true,
+        lightMode: false,
+        trips: []
+      };
+
+      const memoryFallback = {};
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return { ...DEFAULTS, ...parsed, trips: Array.isArray(parsed.trips) ? parsed.trips : [] };
+          }
+        } catch (_) {}
+        try {
+          if (memoryFallback[STORAGE_KEY]) return { ...DEFAULTS, ...JSON.parse(memoryFallback[STORAGE_KEY]) };
+        } catch (_) {}
+        return { ...DEFAULTS, trips: [] };
+      }
+
+      function saveState(st) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+        } catch (_) {
+          memoryFallback[STORAGE_KEY] = JSON.stringify(st);
+        }
+      }
+
+      let state = loadState();
+      let currentPeriod = "daily";
+      let lastLoggedSignature = null;
+      let latestCalc = null;
+
+      const el = (id) => document.getElementById(id);
+
+      function applyTheme() {
+        document.body.classList.toggle("light-mode", Boolean(state.lightMode));
+        el("light-label").textContent = state.lightMode ? "ليلي" : "إضاءة";
+        el("btn-light-toggle").classList.toggle("active-toggle", Boolean(state.lightMode));
+      }
+
+      function updateClockAndDate() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        const ss = String(now.getSeconds()).padStart(2, "0");
+        el("live-clock").textContent = `${hh}:${mm}:${ss}`;
+
+        try {
+          el("today-date").textContent = now.toLocaleDateString("ar-DZ", {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+          });
+        } catch (_) {
+          el("today-date").textContent = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+        }
+
+        try {
+          el("hijri-date").textContent = now.toLocaleDateString("ar-SA-u-ca-islamic", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+          });
+        } catch (_) {
+          el("hijri-date").textContent = "";
+        }
+      }
+
+      function speak(text) {
+        if (!state.voiceEnabled || !("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = "ar-DZ";
+          window.speechSynthesis.speak(utter);
+        } catch (_) {}
+      }
+
+      function computeTrip() {
+        const fare = parseFloat(el("fare-input").value) || 0;
+        const pickup = parseFloat(el("pickup-input").value) || 0;
+        const dropoff = parseFloat(el("dropoff-input").value) || 0;
+        const totalKm = Math.max(0, pickup + dropoff);
+
+        const box = el("decision-box");
+        box.classList.remove("go", "stop");
+
+        if (fare <= 0 || totalKm <= 0) {
+          latestCalc = null;
+          el("verdict-title").textContent = "أدخل السعر والمسافات";
+          el("verdict-reason").textContent = "يُحسب السعر على إجمالي المسافة (ذهاب للزبون + توصيل).";
+          el("m-total-km").textContent = `${totalKm.toFixed(1)} كم`;
+          el("m-rate").textContent = "0.0 دج/كم";
+          el("m-deductions").textContent = "0 دج";
+          el("m-net").textContent = "0 دج";
+          el("btn-log-trip").disabled = true;
+          return;
+        }
+
+        const ratePerKm = fare / totalKm;
+        const commission = fare * (state.commissionPct / 100);
+        const fuelPerKm = state.fuelKm > 0 ? state.fuelCost / state.fuelKm : 0;
+        const fuelCostTrip = totalKm * fuelPerKm;
+        const wearCostTrip = totalKm * state.wearPerKm;
+        const totalDeductions = commission + fuelCostTrip + wearCostTrip;
+        const net = fare - totalDeductions;
+        const accepted = ratePerKm >= state.threshold;
+
+        latestCalc = {
+          fare,
+          pickup,
+          dropoff,
+          totalKm,
+          ratePerKm,
+          commission,
+          fuelCostTrip,
+          wearCostTrip,
+          totalDeductions,
+          net,
+          accepted,
+          signature: `${fare}|${pickup}|${dropoff}|${state.threshold}|${state.commissionPct}`
+        };
+
+        box.classList.add(accepted ? "go" : "stop");
+        el("verdict-title").textContent = accepted ? "اقبل الرحلة" : "ارفض الرحلة";
+        el("verdict-reason").textContent = accepted
+          ? `السعر ${ratePerKm.toFixed(1)} دج/كم يحقق العتبة (${state.threshold} دج/كم).`
+          : `السعر ${ratePerKm.toFixed(1)} دج/كم أقل من العتبة (${state.threshold} دج/كم).`;
+
+        el("m-total-km").textContent = `${totalKm.toFixed(1)} كم`;
+        el("m-rate").textContent = `${ratePerKm.toFixed(1)} دج/كم`;
+        el("m-deductions").textContent = `${Math.round(totalDeductions)} دج`;
+        el("m-net").textContent = `${Math.round(net)} دج`;
+
+        const alreadyLogged = lastLoggedSignature === latestCalc.signature;
+        el("btn-log-trip").disabled = !accepted || alreadyLogged;
+        el("log-feedback").textContent = alreadyLogged ? "تم تسجيل هذه الرحلة مسبقاً." : "";
+      }
+
+      function filterTripsByPeriod(trips, period) {
+        const now = new Date();
+        const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+        const dayOfWeek = now.getDay();
+        const startOfWeek = startOfToday - dayOfWeek * 86400000;
+        const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+
+        return trips.filter((t) => {
+          const ts = t.timestamp || 0;
+          if (period === "daily") return ts >= startOfToday;
+          if (period === "weekly") return ts >= startOfWeek;
+          return ts >= startOfMonth;
+        });
+      }
+
+      function renderIncome() {
+        const titles = {
+          daily: "ملخص المداخيل اليومية",
+          weekly: "ملخص المداخيل الأسبوعية",
+          monthly: "ملخص المداخيل الشهرية"
+        };
+        el("period-title").textContent = titles[currentPeriod] || titles.daily;
+
+        const trips = filterTripsByPeriod(state.trips || [], currentPeriod);
+        const gross = trips.reduce((a, b) => a + b.fare, 0);
+        const ded = trips.reduce((a, b) => a + b.totalDeductions, 0);
+        const net = trips.reduce((a, b) => a + b.net, 0);
+
+        el("sum-count").textContent = String(trips.length);
+        el("sum-gross").textContent = `${Math.round(gross)} دج`;
+        el("sum-ded").textContent = `${Math.round(ded)} دج`;
+        el("sum-net").textContent = `${Math.round(net)} دج`;
+
+        const list = el("trips-list");
+        list.innerHTML = "";
+        if (!trips.length) {
+          list.innerHTML = '<div class="card"><div class="status-note">لا توجد رحلات مسجلة في هذه الفترة.</div></div>';
+          return;
+        }
+
+        trips.slice().reverse().forEach((t) => {
+          const item = document.createElement("div");
+          item.className = "trip-item";
+          item.innerHTML = `
+            <div>
+              <strong>${Math.round(t.fare)} دج</strong> · ${t.totalKm.toFixed(1)} كم (${t.ratePerKm.toFixed(1)} دج/كم)
+              <div class="status-note">${t.dateLabel || ""} ${t.timeStr || ""} — صافي: ${Math.round(t.net)} دج</div>
+            </div>
+          `;
+          list.appendChild(item);
+        });
+      }
+
+      function syncSettingsInputs() {
+        el("cfg-threshold").value = state.threshold;
+        el("cfg-comm").value = state.commissionPct;
+        el("cfg-wear").value = state.wearPerKm;
+        el("cfg-fuel-cost").value = state.fuelCost;
+        el("cfg-fuel-km").value = state.fuelKm;
+        el("voice-label").textContent = state.voiceEnabled ? "الصوت: مفعل" : "الصوت: متوقف";
+        el("btn-voice").classList.toggle("active-toggle", Boolean(state.voiceEnabled));
+      }
+
+      ["fare-input", "pickup-input", "dropoff-input"].forEach((id) => {
+        el(id).addEventListener("input", computeTrip);
+      });
+
+      el("btn-light-toggle").addEventListener("click", () => {
+        state.lightMode = !state.lightMode;
+        saveState(state);
+        applyTheme();
+      });
+
+      el("btn-speak").addEventListener("click", () => {
+        if (!latestCalc) return speak("أدخل السعر والمسافات أولاً");
+        const msg = latestCalc.accepted
+          ? `اقبل الرحلة. السعر ${latestCalc.ratePerKm.toFixed(0)} دينار للكيلومتر، والصافي حوالي ${Math.round(latestCalc.net)} دينار.`
+          : `ارفض الرحلة. السعر ${latestCalc.ratePerKm.toFixed(0)} دينار للكيلومتر أقل من ${state.threshold} دينار.`;
+        speak(msg);
+      });
+
+      el("btn-log-trip").addEventListener("click", () => {
+        if (!latestCalc || !latestCalc.accepted || lastLoggedSignature === latestCalc.signature) return;
+        const now = new Date();
+        state.trips.push({
+          ...latestCalc,
+          timestamp: now.getTime(),
+          dateLabel: now.toLocaleDateString("ar-DZ", { day: "2-digit", month: "2-digit" }),
+          timeStr: now.toLocaleTimeString("ar-DZ", { hour: "2-digit", minute: "2-digit" })
+        });
+        lastLoggedSignature = latestCalc.signature;
+        saveState(state);
+        renderIncome();
+        computeTrip();
+        el("log-feedback").textContent = "تم تسجيل الرحلة في المداخيل.";
+      });
+
+      el("btn-reset-trip").addEventListener("click", () => {
+        el("fare-input").value = "";
+        el("pickup-input").value = "";
+        el("dropoff-input").value = "";
+        lastLoggedSignature = null;
+        el("log-feedback").textContent = "";
+        computeTrip();
+      });
+
+      el("btn-voice").addEventListener("click", () => {
+        state.voiceEnabled = !state.voiceEnabled;
+        saveState(state);
+        syncSettingsInputs();
+      });
+
+      el("btn-save-cfg").addEventListener("click", () => {
+        state.threshold = parseFloat(el("cfg-threshold").value) || 40;
+        state.commissionPct = parseFloat(el("cfg-comm").value) || 14;
+        state.wearPerKm = parseFloat(el("cfg-wear").value) || 3.5;
+        state.fuelCost = parseFloat(el("cfg-fuel-cost").value) || 1500;
+        state.fuelKm = parseFloat(el("cfg-fuel-km").value) || 550;
+        saveState(state);
+        computeTrip();
+        el("cfg-feedback").textContent = "تم حفظ الإعدادات.";
+      });
+
+      el("btn-clear-trips").addEventListener("click", () => {
+        state.trips = [];
+        lastLoggedSignature = null;
+        saveState(state);
+        renderIncome();
+        computeTrip();
+      });
+
+      el("btn-export-csv").addEventListener("click", () => {
+        const trips = filterTripsByPeriod(state.trips || [], currentPeriod);
+        if (!trips.length) return;
+        const header = "التاريخ,الوقت,المقترح_دج,المسافة_كم,السعر_لكل_كم,الخصومات_دج,الصافي_دج\n";
+        const rows = trips
+          .map((t) => `"${t.dateLabel || ""}","${t.timeStr || ""}",${t.fare},${t.totalKm.toFixed(1)},${t.ratePerKm.toFixed(1)},${Math.round(t.totalDeductions)},${Math.round(t.net)}`)
+          .join("\n");
+        const blob = new Blob(["\uFEFF" + header + rows], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `course_suivi_${currentPeriod}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.querySelectorAll(".period-tabs button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".period-tabs button").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentPeriod = btn.getAttribute("data-period");
+          renderIncome();
+        });
+      });
+
+      document.querySelectorAll(".bottom-nav button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".bottom-nav button").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const target = btn.getAttribute("data-tab");
+          document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+          el(target).classList.add("active");
+          if (target === "view-income") renderIncome();
+        });
+      });
+
+      let deferredPrompt = null;
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        el("btn-install").style.display = "block";
+      });
+
+      el("btn-install").addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        el("btn-install").style.display = "none";
+      });
+
+      applyTheme();
+      updateClockAndDate();
+      setInterval(updateClockAndDate, 1000);
+      syncSettingsInputs();
+      computeTrip();
+      renderIncome();
+    })();
+  </script>
+</body>
+</html>
